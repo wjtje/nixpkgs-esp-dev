@@ -2,7 +2,7 @@
   description = "ESP8266/ESP32 development tools";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -47,10 +47,9 @@
           esp8266-nonos-sdk = import ./shells/esp8266-nonos-sdk.nix { inherit pkgs; };
         };
 
-        checks =
-          (import ./tests/build-idf-examples.nix { inherit pkgs; });
-          # For now, the esp8266-rtos-sdk is broken upstream (https://github.com/mirrexagon/nixpkgs-esp-dev/issues/94).
-          # // (import ./tests/build-esp8266-example.nix { inherit pkgs; });
+        checks = (import ./tests/build-idf-examples.nix { inherit pkgs; });
+        # For now, the esp8266-rtos-sdk is broken upstream (https://github.com/mirrexagon/nixpkgs-esp-dev/issues/94).
+        # // (import ./tests/build-esp8266-example.nix { inherit pkgs; });
       }
     );
 }
