@@ -1,8 +1,8 @@
 {
   owner ? "espressif",
   repo ? "esp-idf",
-  rev ? "055ba9d3f9c6fd9a0efacd4993a2a942972dd65d",
-  sha256 ? "sha256-NQABQEIOu3y65PMNrlr8BYqftDLjmIPG/RvMeN4LxvQ=",
+  rev ? "v6.1.1",
+  sha256 ? "sha256-TpTA8UIAo3aWSkRosozrOepQF6lka2x5/z8NfnHF8Rc=",
   toolsToInclude ? [
     "xtensa-esp-elf-gdb"
     "riscv32-esp-elf-gdb"

@@ -13,13 +13,13 @@ with pythonPackages;
 rec {
   idf-component-manager = buildPythonPackage rec {
     pname = "idf-component-manager";
-    version = "3.1.0";
+    version = "3.1.2";
     pyproject = true;
 
     src = fetchPypi {
       inherit version;
       pname = "idf_component_manager";
-      sha256 = "sha256-phOd5ROQOlBjSex2xGL5bf4p2tddqSpKTvE7/3e9KAs=";
+      sha256 = "sha256-da2eRFLRv0K+oKd9cq9nlxTiuxR2J9kmzuEUEituM6A=";
     };
 
     build-system = [
@@ -53,13 +53,13 @@ rec {
 
   esp-coredump = buildPythonPackage rec {
     pname = "esp-coredump";
-    version = "1.16.0";
+    version = "1.18.1";
     pyproject = true;
 
     src = fetchPypi {
       inherit version;
       pname = "esp_coredump";
-      sha256 = "sha256-1Jog+q8+sXh4/7NRtYHrfjLUeTPU0KFIkAxck2HoNUs=";
+      sha256 = "sha256-oigNt4kJ1fu1BTUIE2QczGGHt25C1doZgJ73/BMQasI=";
     };
 
     build-system = [
@@ -81,7 +81,7 @@ rec {
 
   esptool = buildPythonPackage rec {
     pname = "esptool";
-    version = "5.3.1";
+    version = "5.7.0";
     pyproject = true;
 
     build-system = [
@@ -90,7 +90,7 @@ rec {
 
     src = fetchPypi {
       inherit pname version;
-      sha256 = "sha256-EleB825qLQjEhFJKRfNAaUZ1Note7q2dDLIbIDSpHZg=";
+      sha256 = "sha256-zF5mv6fg4BrIFMEmGKv1bi15PZKCeCD2V1XGwSgDTaU=";
     };
 
     doCheck = false;
@@ -104,6 +104,7 @@ rec {
       pyyaml
       rich-click
       click
+      esp-pylib
     ];
 
     # Replaces esptool.py import with .esptool.py-wrapped
@@ -127,7 +128,7 @@ rec {
 
   esp-idf-kconfig = buildPythonPackage rec {
     pname = "esp-idf-kconfig";
-    version = "3.11.1";
+    version = "3.14.0";
     pyproject = true;
 
     build-system = [
@@ -137,7 +138,7 @@ rec {
     src = fetchPypi {
       inherit version;
       pname = "esp_idf_kconfig";
-      sha256 = "sha256-AYLN+ZSTSbRdLeDwhWtxtkq9I0S1E6JBq7KcFHyV7BA=";
+      sha256 = "sha256-Pd3P0s5L5gKxIx2VqNL3mF3QuaYgAtzGgJFkyUpuu8U=";
     };
 
     doCheck = false;
@@ -146,6 +147,7 @@ rec {
       rich
       pyparsing
       textual
+      esp-pylib
     ];
 
     meta = {
@@ -155,13 +157,13 @@ rec {
 
   esp-idf-monitor = buildPythonPackage rec {
     pname = "esp-idf-monitor";
-    version = "1.9.0";
+    version = "1.11.0";
     pyproject = true;
 
     src = fetchPypi {
       inherit version;
       pname = "esp_idf_monitor";
-      sha256 = "sha256-DDjaDD04PUtjBYY7jfjqbgkwOtWm1bqSznGzHxz3AM4=";
+      sha256 = "sha256-ftCH1KaV11zb18FRnZaArSflRvH90xmkUNHkcOM2+50=";
     };
 
     build-system = [
@@ -184,7 +186,7 @@ rec {
 
   esp-idf-size = buildPythonPackage rec {
     pname = "esp-idf-size";
-    version = "2.2.1";
+    version = "2.3.2";
     pyproject = true;
 
     build-system = [
@@ -194,7 +196,7 @@ rec {
     src = fetchPypi {
       inherit version;
       pname = "esp_idf_size";
-      sha256 = "sha256-6j9qAY21/xZ9AL5jSMoJaZPytXKH/P+GLuvRmNEjWnY=";
+      sha256 = "sha256-2ZR5vZA/Q2s/aLnt1WgBCKvo7IXQ8BXmV+IPguSLWmY=";
     };
 
     doCheck = false;
@@ -202,6 +204,8 @@ rec {
     propagatedBuildInputs = [
       rich
       pyyaml
+      rich-click
+      esp-pylib
     ];
 
     meta = {
@@ -211,13 +215,13 @@ rec {
 
   esp-idf-nvs-partition-gen = buildPythonPackage rec {
     pname = "esp-idf-nvs-partition-gen";
-    version = "0.2.0";
+    version = "0.1.9";
     pyproject = true;
 
     src = fetchPypi {
       inherit version;
       pname = "esp_idf_nvs_partition_gen";
-      hash = "sha256-0fI86YdsBGnlB7NJkAEmbQ0XU4FYFRomEsxwuAcG3OA=";
+      hash = "sha256-Q6ObVLJDGJ6REJpOmZaMhk8y4g4Ne5wzBSu9JqXxaQ8=";
     };
 
     build-system = [
@@ -367,14 +371,14 @@ rec {
 
   esp-pylib = buildPythonPackage rec {
     pname = "esp-pylib";
-    version = "1.1.2";
+    version = "1.2.1";
 
     format = "pyproject";
 
     src = fetchPypi {
       inherit version;
       pname = "esp_pylib";
-      sha256 = "sha256-sl8kjrnpIm0JCzOCyL5dGIQ1kHjD6UwaMExkd6NKESM=";
+      sha256 = "sha256-wIVMxXuG4nRen3rIINXV6Knywtk8rxJiPEGbjQjYUvY=";
     };
 
     doCheck = false;
@@ -395,14 +399,14 @@ rec {
 
   esp-idf-sbom = buildPythonPackage rec {
     pname = "esp-idf-sbom";
-    version = "1.3.0";
+    version = "1.5.0";
 
     format = "pyproject";
 
     src = fetchPypi {
       inherit version;
       pname = "esp_idf_sbom";
-      sha256 = "sha256-DlRwdeOupNYPCXcJ2kFXRR96ulG84dfPtStQw/IPhDQ=";
+      sha256 = "sha256-oh7wJIVlY6LRhqSGnRKERDv10IX9G0YWTxJ0Ws+IdAk=";
     };
 
     doCheck = false;
